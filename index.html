@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+
+<title>THE ELECTRON | Discover the Invisible Power Behind Our World</title>
+
+<meta name="description" content="Explore the fascinating behaviour of electrons, quantum physics, energy, modern technology and the future of humanity in THE ELECTRON by Pritam Jagtap.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #050914;
+  --panel: #0c1527;
+  --blue: #45aaff;
+  --cyan: #73e5ff;
+  --white: #f4f8ff;
+  --muted: #9aa9bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-family: 'Space Grotesk';
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--blue); }
+
+.nav-link {
+  color: #c4d1e3;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 35px;
+  padding: 65px 0 85px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .95;
+  letter-spacing: -5px;
+  margin-bottom: 25px;
+}
+
+h1 span {
+  color: var(--blue);
+  text-shadow: 0 0 35px #45aaff50;
+}
+
+.hero h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #d9e8ff;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 500px;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 16px 24px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .25s;
+}
+
+.primary {
+  color: #03101e;
+  background: linear-gradient(110deg, #5ecaff, #8ceeff);
+  box-shadow: 0 0 25px #45aaff35;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px #45aaff65;
+}
+
+.secondary {
+  color: white;
+  border: 1px solid #ffffff35;
+}
+
+.secondary:hover { background: #ffffff12; }
+
+.meta {
+  margin-top: 28px;
+  color: #7e91aa;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ELECTRON VISUAL */
+
+.visual {
+  position: relative;
+  height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #12365b70 0%, #07142620 45%, transparent 70%);
+}
+
+.orbit {
+  position: absolute;
+  width: 300px;
+  height: 130px;
+  border: 1px solid #58caff60;
+  border-radius: 50%;
+  transform: rotate(45deg);
+  animation: spin 12s linear infinite;
+}
+
+.orbit.two {
+  transform: rotate(-45deg);
+  animation-direction: reverse;
+  width: 300px;
+  height: 130px;
+}
+
+.orbit.three {
+  transform: rotate(90deg);
+  width: 300px;
+  height: 130px;
+}
+
+.nucleus {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #b9f4ff;
+  box-shadow: 0 0 20px #48baff, 0 0 65px #45aaff;
+  z-index: 2;
+}
+
+.electron {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #8beaff;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #48caff;
+  top: 50%;
+  left: 50%;
+  transform: translate(145px, -65px);
+}
+
+.visual-label {
+  position: absolute;
+  bottom: 20px;
+  color: #5e94bd;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+section { padding: 90px 0; }
+
+.section-label {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-family: 'Space Grotesk';
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.section-description {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 650px;
+}
+
+.intro {
+  background: linear-gradient(180deg, #0a1425, #050914);
+  border-top: 1px solid #ffffff0d;
+  border-bottom: 1px solid #ffffff0d;
+  text-align: center;
+}
+
+.intro .section-description {
+  margin: auto;
+}
+
+.intro strong { color: white; }
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 45px;
+}
+
+.topic {
+  background: linear-gradient(145deg, #111f35, #091222);
+  border: 1px solid #ffffff12;
+  padding: 27px;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.topic:hover {
+  border-color: #45aaff75;
+  transform: translateY(-5px);
+}
+
+.topic .number {
+  color: var(--blue);
+  font-family: 'Space Grotesk';
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.topic h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.topic p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quote {
+  padding: 65px 30px;
+  text-align: center;
+  background: radial-gradient(ellipse, #123a6070, transparent 75%);
+}
+
+.quote h2 {
+  font-family: 'Space Grotesk';
+  font-size: clamp(28px, 5vw, 48px);
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.3;
+}
+
+.quote h2 span { color: var(--cyan); }
+
+.quote p {
+  color: var(--muted);
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.audience {
+  background: #091323;
+}
+
+.audience-list {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.audience-item {
+  border: 1px solid #ffffff14;
+  padding: 20px;
+  border-radius: 8px;
+  color: #d9e6f5;
+  font-size: 14px;
+}
+
+.audience-item span {
+  color: var(--cyan);
+  margin-right: 10px;
+}
+
+.purchase {
+  text-align: center;
+  padding: 110px 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, #144c7970, transparent 65%),
+    #050914;
+}
+
+.purchase .section-description {
+  margin: auto;
+}
+
+.purchase .buttons {
+  justify-content: center;
+}
+
+.author {
+  border-top: 1px solid #ffffff12;
+  text-align: center;
+}
+
+.author-name {
+  color: var(--cyan);
+  font-family: 'Space Grotesk';
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid #ffffff12;
+  text-align: center;
+  color: #6f819a;
+  font-size: 11px;
+  line-height: 2;
+}
+
+@media(max-width: 750px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+    gap: 5px;
+  }
+
+  h1 { font-size: 69px; }
+
+  .visual { height: 330px; }
+
+  .topics { grid-template-columns: 1fr; }
+
+  .audience-list { grid-template-columns: 1fr; }
+
+  section { padding: 70px 0; }
+
+  nav { height: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<nav>
+  <div class="logo">CURIOUS<span> EDITION.</span></div>
+  <a class="nav-link" href="#discover">DISCOVER THE BOOK ↓</a>
+</nav>
+</div>
+
+<main>
+
+<div class="container">
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">SCIENCE · QUANTUM PHYSICS · ENERGY</div>
+
+    <h1>THE<br><span>ELECTRON.</span></h1>
+
+    <h2>You Can't See Electrons. But They Shape Your World.</h2>
+
+    <p class="description">
+      What if understanding one of the smallest particles in the universe
+      could help you understand the technology, energy and systems
+      that define modern civilization?
+    </p>
+
+    <div class="buttons">
+      <a class="btn primary" href="https://amzn.in/d/0hjDDAwD" target="_blank">
+        GET THE BOOK ON AMAZON ↗
+      </a>
+      <a class="btn secondary" href="#discover">
+        EXPLORE THE BOOK
+      </a>
+    </div>
+
+    <div class="meta">
+      A 20-MINUTE SCIENTIFIC READING EXPERIENCE
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="nucleus"></div>
+    <div class="electron"></div>
+    <div class="visual-label">EXPLORING THE INVISIBLE UNIVERSE</div>
+  </div>
+
+</section>
+</div>
+
+<section class="intro" id="discover">
+<div class="container">
+  <div class="section-label">BEYOND WHAT YOUR EYES CAN SEE</div>
+
+  <h2 class="section-title">
+    The Invisible Foundations<br>of Our Modern World.
+  </h2>
+
+  <p class="section-description">
+    Every time you charge your smartphone, switch on a light,
+    use a computer or communicate across continents, you depend
+    on physical processes involving electrons.
+
+    <br><br>
+
+    But electrons are much more fascinating than ordinary electricity.
+    Their behaviour reveals the relationship between <strong>matter,
+    energy, quantum mechanics and modern technology.</strong>
+
+    This book takes you inside that invisible world.
+  </p>
+</div>
+</section>
+
+<section>
+<div class="container">
+
+  <div class="section-label">WHAT YOU WILL EXPLORE</div>
+
+  <h2 class="section-title">A Journey Into the<br>World of Electrons.</h2>
+
+  <p class="section-description">
+    Explore fundamental scientific ideas and discover how they
+    connect to the technologies shaping our future.
+  </p>
+
+  <div class="topics">
+
+    <div class="topic">
+      <div class="number">01 / FUNDAMENTAL PHYSICS</div>
+      <h3>The Nature of Electrons</h3>
+      <p>
+        Understand what electrons are, their properties,
+        atomic structure and why such tiny particles matter.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="number">02 / QUANTUM MECHANICS</div>
+      <h3>The Quantum World</h3>
+      <p>
+        Explore wave-particle duality, energy quantization,
+        uncertainty and zero-point energy.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="number">03 / ENERGY SCIENCE</div>
+      <h3>Where Does Energy Come From?</h3>
+      <p>
+        Discover kinetic energy, potential energy,
+        electromagnetic interactions and energy transfer.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="number">04 / ELECTRONIC TECHNOLOGY</div>
+      <h3>How Electricity Works</h3>
+      <p>
+        Understand conductors, insulators, semiconductors
+        and the behaviour of electric charge.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="number">05 / MODERN INNOVATION</div>
+      <h3>Technology Around Us</h3>
+      <p>
+        Explore transistors, solar cells, batteries,
+        quantum computing and advanced materials.
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="number">06 / FUTURE OF HUMANITY</div>
+      <h3>What Comes Next?</h3>
+      <p>
+        Investigate future energy possibilities,
+        superconductors, scientific limitations and
+        humanity's technological direction.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="quote">
+  <h2>
+    Understanding the <span>smallest things</span>
+    can change the biggest things.
+  </h2>
+  <p>THE ELECTRON · A SCIENTIFIC EXPLORATION</p>
+</section>
+
+<section class="audience">
+<div class="container">
+
+  <div class="section-label">WHO SHOULD READ THIS BOOK?</div>
+
+  <h2 class="section-title">For Minds That<br>Never Stop Questioning.</h2>
+
+  <p class="section-description">
+    Designed for curious readers who want to understand
+    the science behind the world they live in.
+  </p>
+
+  <div class="audience-list">
+    <div class="audience-item"><span>✦</span> Curious minds exploring modern science.</div>
+    <div class="audience-item"><span>✦</span> Readers interested in quantum physics.</div>
+    <div class="audience-item"><span>✦</span> Technology and engineering enthusiasts.</div>
+    <div class="audience-item"><span>✦</span> Readers interested in energy and innovation.</div>
+    <div class="audience-item"><span>✦</span> People questioning how the universe works.</div>
+    <div class="audience-item"><span>✦</span> Lifelong learners seeking scientific knowledge.</div>
+  </div>
+
+</div>
+</section>
+
+<section class="purchase">
+<div class="container">
+
+  <div class="section-label">YOUR NEXT SCIENTIFIC DISCOVERY</div>
+
+  <h2 class="section-title">
+    Start With One Particle.<br>
+    Discover an Entire World.
+  </h2>
+
+  <p class="section-description">
+    Go beyond everyday observations. Explore the invisible
+    processes behind electricity, matter, energy and technology.
+    Begin your scientific journey with THE ELECTRON.
+  </p>
+
+  <div class="buttons">
+    <a class="btn primary" href="https://amzn.in/d/0hjDDAwD" target="_blank">
+      READ THE BOOK ON AMAZON ↗
+    </a>
+  </div>
+
+  <div class="meta">
+    THE ELECTRON · BY PRITAM JAGTAP
+  </div>
+
+</div>
+</section>
+
+<section class="author">
+<div class="container">
+  <div class="section-label">ABOUT THE AUTHOR</div>
+
+  <h2 class="section-title">Stay Curious.<br>Keep Exploring.</h2>
+
+  <div class="author-name">PRITAM JAGTAP</div>
+
+  <p class="section-description" style="margin:auto">
+    An independent author interested in science,
+    technology, knowledge and the questions that
+    expand our understanding of the world.
+  </p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">CURIOUS<span> EDITION.</span></div>
+    <p>Science · Knowledge · Discovery</p>
+    <p>© 2026 Pritam Jagtap. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
